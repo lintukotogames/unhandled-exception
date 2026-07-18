@@ -1,0 +1,466 @@
+[gd_scene format=3 uid="uid://bsx5cgepecjtj"]
+
+[ext_resource type="FontFile" uid="uid://bfn0xhxqgcxw7" path="res://assets/fonts/OpenSauceSans-Black.ttf" id="1_j83v2"]
+[ext_resource type="FontFile" uid="uid://cf7v7ww38b2rx" path="res://assets/fonts/MatrixtypeDisplay-9MyE5.ttf" id="3_j83v2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8jf6y"]
+bg_color = Color(0.2513017, 0.25130194, 0.25130183, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0.6784314)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_obim6"]
+bg_color = Color(0.43221653, 0.43221653, 0.43221653, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cgbho"]
+bg_color = Color(0.43221653, 0.43221653, 0.43221653, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0222a"]
+bg_color = Color(0.61, 0.61, 0.61, 0.7882353)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Theme" id="Theme_jdcjv"]
+default_font = ExtResource("1_j83v2")
+default_font_size = 36
+Button/styles/hover = SubResource("StyleBoxFlat_8jf6y")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_obim6")
+Button/styles/normal = SubResource("StyleBoxFlat_cgbho")
+Button/styles/pressed = SubResource("StyleBoxFlat_0222a")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_542y8"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.30692267, 0.3069227, 0.3069227, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j83v2"]
+content_margin_left = 8.0
+bg_color = Color(0.15919113, 0.15919113, 0.15919113, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="InputEventAction" id="InputEventAction_j83v2"]
+action = &"dsky_key0"
+
+[sub_resource type="Shortcut" id="Shortcut_8jf6y"]
+events = [SubResource("InputEventAction_j83v2")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_8jf6y"]
+action = &"dsky_key1"
+
+[sub_resource type="Shortcut" id="Shortcut_obim6"]
+events = [SubResource("InputEventAction_8jf6y")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_cgbho"]
+action = &"dsky_key2"
+
+[sub_resource type="Shortcut" id="Shortcut_0222a"]
+events = [SubResource("InputEventAction_cgbho")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_jdcjv"]
+action = &"dsky_key3"
+
+[sub_resource type="Shortcut" id="Shortcut_6nl23"]
+events = [SubResource("InputEventAction_jdcjv")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_owg2p"]
+action = &"dsky_keyret"
+
+[sub_resource type="Shortcut" id="Shortcut_52hom"]
+events = [SubResource("InputEventAction_owg2p")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_obim6"]
+action = &"dsky_key4"
+
+[sub_resource type="Shortcut" id="Shortcut_cgbho"]
+events = [SubResource("InputEventAction_obim6")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_0222a"]
+action = &"dsky_key5"
+
+[sub_resource type="Shortcut" id="Shortcut_jdcjv"]
+events = [SubResource("InputEventAction_0222a")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_6nl23"]
+action = &"dsky_key6"
+
+[sub_resource type="Shortcut" id="Shortcut_owg2p"]
+events = [SubResource("InputEventAction_6nl23")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_52hom"]
+action = &"dsky_key7"
+
+[sub_resource type="Shortcut" id="Shortcut_jvskf"]
+events = [SubResource("InputEventAction_52hom")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_sucfr"]
+action = &"dsky_keydel"
+
+[sub_resource type="Shortcut" id="Shortcut_fmy4h"]
+events = [SubResource("InputEventAction_sucfr")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_we8ua"]
+action = &"dsky_key8"
+
+[sub_resource type="Shortcut" id="Shortcut_ny0is"]
+events = [SubResource("InputEventAction_we8ua")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_yl7wh"]
+action = &"dsky_key9"
+
+[sub_resource type="Shortcut" id="Shortcut_1xb8r"]
+events = [SubResource("InputEventAction_yl7wh")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_cyuyv"]
+action = &"dsky_keya"
+
+[sub_resource type="Shortcut" id="Shortcut_vj3u3"]
+events = [SubResource("InputEventAction_cyuyv")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_i45lh"]
+action = &"dsky_keyb"
+
+[sub_resource type="Shortcut" id="Shortcut_ssfcy"]
+events = [SubResource("InputEventAction_i45lh")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_gb2yb"]
+action = &"dsky_keyescape"
+
+[sub_resource type="Shortcut" id="Shortcut_1boeh"]
+events = [SubResource("InputEventAction_gb2yb")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_jvskf"]
+action = &"dsky_keyc"
+
+[sub_resource type="Shortcut" id="Shortcut_sucfr"]
+events = [SubResource("InputEventAction_jvskf")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_fmy4h"]
+action = &"dsky_keyd"
+
+[sub_resource type="Shortcut" id="Shortcut_we8ua"]
+events = [SubResource("InputEventAction_fmy4h")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_ny0is"]
+action = &"dsky_keye"
+
+[sub_resource type="Shortcut" id="Shortcut_yl7wh"]
+events = [SubResource("InputEventAction_ny0is")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_1xb8r"]
+action = &"dsky_keyf"
+
+[sub_resource type="Shortcut" id="Shortcut_cyuyv"]
+events = [SubResource("InputEventAction_1xb8r")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_vj3u3"]
+action = &"dsky_keyfunct"
+
+[sub_resource type="Shortcut" id="Shortcut_i45lh"]
+events = [SubResource("InputEventAction_vj3u3")]
+
+[node name="DSKY" type="MarginContainer" unique_id=1398976396]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_jdcjv")
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1061775319]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_542y8")
+
+[node name="KeyboardRows" type="VBoxContainer" parent="PanelContainer" unique_id=304141711]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="DSKYOutput" type="Label" parent="PanelContainer/KeyboardRows" unique_id=937042099]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.924, 1, 1)
+theme_override_fonts/font = ExtResource("3_j83v2")
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxFlat_j83v2")
+vertical_alignment = 2
+clip_text = true
+uppercase = true
+max_lines_visible = 1
+visible_characters = 10
+
+[node name="Row_01" type="HBoxContainer" parent="PanelContainer/KeyboardRows" unique_id=1644021573]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Key0" type="Button" parent="PanelContainer/KeyboardRows/Row_01" unique_id=1024170914 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_8jf6y")
+shortcut_in_tooltip = false
+text = "0
+"
+
+[node name="Key1" type="Button" parent="PanelContainer/KeyboardRows/Row_01" unique_id=469326759 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_obim6")
+shortcut_in_tooltip = false
+text = "1"
+
+[node name="Key2" type="Button" parent="PanelContainer/KeyboardRows/Row_01" unique_id=505656798 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_0222a")
+shortcut_in_tooltip = false
+text = "2"
+
+[node name="Key3" type="Button" parent="PanelContainer/KeyboardRows/Row_01" unique_id=1731365260 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_6nl23")
+shortcut_in_tooltip = false
+text = "3"
+
+[node name="KeyRet" type="Button" parent="PanelContainer/KeyboardRows/Row_01" unique_id=1416781410 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(148, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_52hom")
+shortcut_in_tooltip = false
+text = "RET"
+
+[node name="Row_02" type="HBoxContainer" parent="PanelContainer/KeyboardRows" unique_id=1921303900]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Key4" type="Button" parent="PanelContainer/KeyboardRows/Row_02" unique_id=379927181 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_cgbho")
+shortcut_in_tooltip = false
+text = "4"
+
+[node name="Key5" type="Button" parent="PanelContainer/KeyboardRows/Row_02" unique_id=135537411 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_jdcjv")
+shortcut_in_tooltip = false
+text = "5"
+
+[node name="Key6" type="Button" parent="PanelContainer/KeyboardRows/Row_02" unique_id=408307527 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_owg2p")
+shortcut_in_tooltip = false
+text = "6"
+
+[node name="Key7" type="Button" parent="PanelContainer/KeyboardRows/Row_02" unique_id=926731475 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_jvskf")
+shortcut_in_tooltip = false
+text = "7"
+
+[node name="KeyDel" type="Button" parent="PanelContainer/KeyboardRows/Row_02" unique_id=218577365 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(148, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_fmy4h")
+shortcut_in_tooltip = false
+text = "DEL"
+
+[node name="Row_03" type="HBoxContainer" parent="PanelContainer/KeyboardRows" unique_id=973849309]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Key8" type="Button" parent="PanelContainer/KeyboardRows/Row_03" unique_id=1006699932 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_ny0is")
+shortcut_in_tooltip = false
+text = "8"
+
+[node name="Key9" type="Button" parent="PanelContainer/KeyboardRows/Row_03" unique_id=1063520776 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_1xb8r")
+shortcut_in_tooltip = false
+text = "9"
+
+[node name="KeyA" type="Button" parent="PanelContainer/KeyboardRows/Row_03" unique_id=1718005769 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_vj3u3")
+shortcut_in_tooltip = false
+text = "A"
+
+[node name="KeyB" type="Button" parent="PanelContainer/KeyboardRows/Row_03" unique_id=1200322981 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_ssfcy")
+shortcut_in_tooltip = false
+text = "B"
+
+[node name="KeyEscape" type="Button" parent="PanelContainer/KeyboardRows/Row_03" unique_id=2115836451 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(148, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_1boeh")
+shortcut_in_tooltip = false
+text = "ESC"
+
+[node name="Row_04" type="HBoxContainer" parent="PanelContainer/KeyboardRows" unique_id=740660010]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="KeyC" type="Button" parent="PanelContainer/KeyboardRows/Row_04" unique_id=2114027816 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_sucfr")
+shortcut_in_tooltip = false
+text = "C"
+
+[node name="KeyD" type="Button" parent="PanelContainer/KeyboardRows/Row_04" unique_id=1408801086 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_we8ua")
+shortcut_in_tooltip = false
+text = "D"
+
+[node name="KeyE" type="Button" parent="PanelContainer/KeyboardRows/Row_04" unique_id=394584576 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_yl7wh")
+shortcut_in_tooltip = false
+text = "E"
+
+[node name="KeyF" type="Button" parent="PanelContainer/KeyboardRows/Row_04" unique_id=218821577 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_cyuyv")
+shortcut_in_tooltip = false
+text = "F"
+
+[node name="KeyFunct" type="Button" parent="PanelContainer/KeyboardRows/Row_04" unique_id=443271224 groups=["keyboard_button"]]
+custom_minimum_size = Vector2(148, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+shortcut = SubResource("Shortcut_i45lh")
+shortcut_in_tooltip = false
+text = "FUNCT"

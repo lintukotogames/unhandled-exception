@@ -1,0 +1,14 @@
+.org 0x1000
+    ld message, r0
+	ld 0x0a, b2
+message_loop:
+    ld [r0], b1
+    bz b1, end
+    outp b1, b2
+    inc r0
+    jmp message_loop
+end:
+    hlt
+
+message:
+	ds "Hello world!\x00"

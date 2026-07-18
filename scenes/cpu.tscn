@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://crsdwlpartsbm"]
+
+[ext_resource type="Script" uid="uid://dtb2o78o3l7gi" path="res://scripts/cpu.gd" id="1_4u4td"]
+[ext_resource type="Script" uid="uid://cp4wxbq76w4fw" path="res://scripts/vm_state.gd" id="1_16h3v"]
+[ext_resource type="Script" uid="uid://b7857d1olra3n" path="res://scripts/bytecode_vm.gd" id="1_he47y"]
+[ext_resource type="Script" uid="uid://ddr7kus0w3wbh" path="res://scripts/io_bus.gd" id="2_he47y"]
+[ext_resource type="Script" uid="uid://dvdds6gq0mr5d" path="res://scripts/console.gd" id="4_sxcdr"]
+[ext_resource type="Script" uid="uid://3mndwcrpyo76" path="res://scripts/disassembler.gd" id="6_k5r05"]
+
+[node name="CPU" type="Node" unique_id=1343615388]
+script = ExtResource("1_4u4td")
+
+[node name="VirtualMachine" type="Node" parent="." unique_id=249602084 node_paths=PackedStringArray("vm_state")]
+script = ExtResource("1_he47y")
+vm_state = NodePath("State")
+
+[node name="State" type="Node" parent="VirtualMachine" unique_id=745264521 node_paths=PackedStringArray("io_bus")]
+script = ExtResource("1_16h3v")
+io_bus = NodePath("../../IOBus")
+
+[node name="IOBus" type="Node" parent="." unique_id=898670733]
+script = ExtResource("2_he47y")
+
+[node name="Devices" type="Node" parent="IOBus" unique_id=1164517710]
+
+[node name="Console" type="Node" parent="IOBus/Devices" unique_id=1191360632]
+script = ExtResource("4_sxcdr")
+port_start = 10
+port_count = 2
+device_name = "Console"
+
+[node name="Disassembler" type="Node" parent="." unique_id=810169852]
+script = ExtResource("6_k5r05")
+offset = 4096

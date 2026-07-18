@@ -1,0 +1,51 @@
+[gd_resource type="Theme" load_steps=6 format=3 uid="uid://dsnsuge3usrt0"]
+
+[ext_resource type="FontFile" uid="uid://c70415ob5ykp6" path="res://assets/fonts/Hack-Regular.ttf" id="1_18fiy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_18fiy"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1m4f1"]
+bg_color = Color(0.10673412, 0.10673412, 0.10673412, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rxj8c"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rmha1"]
+bg_color = Color(0.105882354, 0.105882354, 0.105882354, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[resource]
+default_font = ExtResource("1_18fiy")
+Button/styles/focus = SubResource("StyleBoxFlat_18fiy")
+Button/styles/hover = SubResource("StyleBoxFlat_1m4f1")
+Button/styles/normal = SubResource("StyleBoxFlat_rxj8c")
+Button/styles/pressed = SubResource("StyleBoxFlat_rmha1")

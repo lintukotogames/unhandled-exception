@@ -1,0 +1,666 @@
+[gd_scene format=3 uid="uid://c6hnqhtsqe86k"]
+
+[ext_resource type="Theme" uid="uid://dsnsuge3usrt0" path="res://assets/keyboard_theme.tres" id="1_attx4"]
+[ext_resource type="Script" uid="uid://ddwo3mwlgxi4r" path="res://src/Keyboard.cs" id="2_kjofl"]
+[ext_resource type="Script" uid="uid://lr6sv31cqf15" path="res://src/KeyboardButton.cs" id="3_a8m4y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kjofl"]
+
+[node name="Keyboard" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_attx4")
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+script = ExtResource("2_kjofl")
+
+[node name="KeyboardRows" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Row_01" type="HBoxContainer" parent="KeyboardRows"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Spacer" type="Panel" parent="KeyboardRows/Row_01"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_kjofl")
+
+[node name="KeyEsc" type="Button" parent="KeyboardRows/Row_01" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "ESC
+"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 4194305
+
+[node name="Key1Exclamation" type="Button" parent="KeyboardRows/Row_01" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "!
+1"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 49
+
+[node name="Key2At" type="Button" parent="KeyboardRows/Row_01" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "@
+2"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 50
+
+[node name="Key3Hash" type="Button" parent="KeyboardRows/Row_01" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "#
+3"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 51
+
+[node name="Key4Dollar" type="Button" parent="KeyboardRows/Row_01" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "$
+4"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 52
+
+[node name="Key5Percent" type="Button" parent="KeyboardRows/Row_01" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "%
+5"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 53
+
+[node name="Key6Caret" type="Button" parent="KeyboardRows/Row_01" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "^
+6"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 54
+
+[node name="Key7Et" type="Button" parent="KeyboardRows/Row_01" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "&
+7"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 55
+
+[node name="Key8Star" type="Button" parent="KeyboardRows/Row_01" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "*
+8"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 56
+
+[node name="Key9OpenParen" type="Button" parent="KeyboardRows/Row_01" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "(
+9"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 57
+
+[node name="Key0ClosedParen" type="Button" parent="KeyboardRows/Row_01" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = ")
+0"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 48
+
+[node name="KeyMinusPound" type="Button" parent="KeyboardRows/Row_01" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "£
+-"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 61
+
+[node name="KeyEqualsPlus" type="Button" parent="KeyboardRows/Row_01" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "+
+="
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 45
+
+[node name="Row_02" type="HBoxContainer" parent="KeyboardRows"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="KeyQ" type="Button" parent="KeyboardRows/Row_02" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "Q"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 81
+
+[node name="KeyW" type="Button" parent="KeyboardRows/Row_02" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "W"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 87
+
+[node name="KeyE" type="Button" parent="KeyboardRows/Row_02" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "E"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 69
+
+[node name="KeyR" type="Button" parent="KeyboardRows/Row_02" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "R"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 82
+
+[node name="KeyT" type="Button" parent="KeyboardRows/Row_02" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "T"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 84
+
+[node name="KeyY" type="Button" parent="KeyboardRows/Row_02" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "Y"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 89
+
+[node name="KeyU" type="Button" parent="KeyboardRows/Row_02" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "U"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 85
+
+[node name="KeyI" type="Button" parent="KeyboardRows/Row_02" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "I"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 73
+
+[node name="KeyO" type="Button" parent="KeyboardRows/Row_02" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "O"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 79
+
+[node name="KeyP" type="Button" parent="KeyboardRows/Row_02" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "P"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 80
+
+[node name="KeyOpenCurlyBracket" type="Button" parent="KeyboardRows/Row_02" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "{
+["
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 91
+
+[node name="KeyClosedCurlyBracket" type="Button" parent="KeyboardRows/Row_02" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "}
+]"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 93
+
+[node name="KeyDel" type="Button" parent="KeyboardRows/Row_02" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(96, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "DEL"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 4194308
+
+[node name="Row_03" type="HBoxContainer" parent="KeyboardRows"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Spacer" type="Panel" parent="KeyboardRows/Row_03"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_kjofl")
+
+[node name="KeyCtrl" type="Button" parent="KeyboardRows/Row_03" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "CTRL"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 4194326
+
+[node name="KeyA" type="Button" parent="KeyboardRows/Row_03" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "A"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 65
+
+[node name="KeyS" type="Button" parent="KeyboardRows/Row_03" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "S"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 83
+
+[node name="KeyD" type="Button" parent="KeyboardRows/Row_03" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "D"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 68
+
+[node name="KeyF" type="Button" parent="KeyboardRows/Row_03" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "F"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 70
+
+[node name="KeyG" type="Button" parent="KeyboardRows/Row_03" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "G"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 71
+
+[node name="KeyH" type="Button" parent="KeyboardRows/Row_03" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "H"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 72
+
+[node name="KeyJ" type="Button" parent="KeyboardRows/Row_03" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "J"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 74
+
+[node name="KeyK" type="Button" parent="KeyboardRows/Row_03" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "K"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 75
+
+[node name="KeyL" type="Button" parent="KeyboardRows/Row_03" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "L"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 76
+
+[node name="KeyColonSemicolon" type="Button" parent="KeyboardRows/Row_03" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = ":
+;"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 59
+
+[node name="KeyDoublequoteQuote" type="Button" parent="KeyboardRows/Row_03" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "\"
+'"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 39
+
+[node name="KeyReturn" type="Button" parent="KeyboardRows/Row_03" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(96, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "RETURN"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 4194309
+
+[node name="Row_04" type="HBoxContainer" parent="KeyboardRows"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Spacer" type="Panel" parent="KeyboardRows/Row_04"]
+visible = false
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_kjofl")
+
+[node name="KeyLeftShift" type="Button" parent="KeyboardRows/Row_04" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "SHIFT"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 4194325
+
+[node name="KeyBackslashPipe" type="Button" parent="KeyboardRows/Row_04" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "|
+\\"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 167
+
+[node name="KeyZ" type="Button" parent="KeyboardRows/Row_04" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "Z"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 90
+
+[node name="KeyX" type="Button" parent="KeyboardRows/Row_04" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "X"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 88
+
+[node name="KeyC" type="Button" parent="KeyboardRows/Row_04" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "C"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 67
+
+[node name="KeyV" type="Button" parent="KeyboardRows/Row_04" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "V"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 86
+
+[node name="KeyB" type="Button" parent="KeyboardRows/Row_04" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "B"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 66
+
+[node name="KeyN" type="Button" parent="KeyboardRows/Row_04" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "N"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 78
+
+[node name="KeyM" type="Button" parent="KeyboardRows/Row_04" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "M"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 77
+
+[node name="KeyLessThanComma" type="Button" parent="KeyboardRows/Row_04" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "<
+,"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 44
+
+[node name="KeyGreaterThanPeriod" type="Button" parent="KeyboardRows/Row_04" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = ">
+."
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 46
+
+[node name="KeyQuestionmarkSlash" type="Button" parent="KeyboardRows/Row_04" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "?
+/"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 47
+
+[node name="KeyRightShift" type="Button" parent="KeyboardRows/Row_04" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(96, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "SHIFT"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 4194325
+
+[node name="Row_05" type="HBoxContainer" parent="KeyboardRows"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Spacer" type="Panel" parent="KeyboardRows/Row_05"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_kjofl")
+
+[node name="KeyArrowLeft" type="Button" parent="KeyboardRows/Row_05" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "←"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 4194319
+
+[node name="KeyArrowDown" type="Button" parent="KeyboardRows/Row_05" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "↓"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 4194322
+
+[node name="KeySpace" type="Button" parent="KeyboardRows/Row_05" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(540, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = " "
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 32
+
+[node name="KeyArrowUp" type="Button" parent="KeyboardRows/Row_05" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "↑"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 4194320
+
+[node name="KeyArrowRight" type="Button" parent="KeyboardRows/Row_05" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "→"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 4194321
+
+[node name="KeyFunct" type="Button" parent="KeyboardRows/Row_05" groups=["keyboard_button"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+text = "FUNCT"
+script = ExtResource("3_a8m4y")
+AssignedKeyCode = 4194328

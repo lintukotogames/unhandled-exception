@@ -1,0 +1,573 @@
+[gd_scene format=3 uid="uid://btphrgr8pt24h"]
+
+[ext_resource type="Theme" uid="uid://3o1ucwtlonhr" path="res://game_theme.tres" id="1_p57ef"]
+[ext_resource type="Script" uid="uid://bysphaho5qc76" path="res://scripts/syntax_highlighter_colorful.gd" id="2_0tnpc"]
+[ext_resource type="Script" uid="uid://b2yyy1hpcc6rc" path="res://scripts/console_rich_text_label.gd" id="2_gee14"]
+[ext_resource type="Script" uid="uid://bns8pqbwjjiy3" path="res://scripts/game.gd" id="2_kvpfn"]
+[ext_resource type="Script" uid="uid://brmcelyuj4caa" path="res://scripts/state_machine.gd" id="3_dinhu"]
+[ext_resource type="PackedScene" uid="uid://cymrpavg1sute" path="res://scenes/file_load_save.tscn" id="4_0tnpc"]
+[ext_resource type="Script" uid="uid://koqa2y4wrbg1" path="res://scripts/states/sandbox.gd" id="4_trtic"]
+[ext_resource type="Script" uid="uid://cv7jdirj0uyk2" path="res://scripts/states/running.gd" id="5_ir15t"]
+[ext_resource type="PackedScene" uid="uid://dceqfgsdm6ue3" path="res://scenes/mission_status.tscn" id="5_p57ef"]
+[ext_resource type="Script" uid="uid://cybb5dkbpao0v" path="res://scripts/states/quit.gd" id="6_ca42v"]
+[ext_resource type="Shader" uid="uid://n2nrvnj2e812" path="res://assets/shaders/color_emulation.gdshader" id="6_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://bsx5cgepecjtj" path="res://scenes/dsky.tscn" id="7_gee14"]
+[ext_resource type="PackedScene" uid="uid://crsdwlpartsbm" path="res://scenes/cpu.tscn" id="8_0tnpc"]
+[ext_resource type="Shader" uid="uid://b7hmgdrm30bi2" path="res://assets/shaders/blur.gdshader" id="9_0tnpc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xpa0m"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="SyntaxHighlighter" id="SyntaxHighlighter_vtaks"]
+script = ExtResource("2_0tnpc")
+metadata/_custom_type_script = "uid://bysphaho5qc76"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mm888"]
+content_margin_left = 5.0
+content_margin_top = 2.0
+content_margin_right = 5.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5kt5r"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3umq0"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_p57ef"]
+color = Color(0.33660764, 0.3366076, 0.3366076, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j1wyt"]
+content_margin_left = 8.0
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0tnpc"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u5sy4"]
+bg_color = Color(0.05882353, 0.05882353, 0.05882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gee14"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.05882353, 0.05882353, 0.05882353, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3umq0"]
+shader = ExtResource("6_kvpfn")
+shader_parameter/scanline_intensity = 0.0
+shader_parameter/bloom_intensity = 0.1
+shader_parameter/color_tint = Vector3(1, 0.75, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5kt5r"]
+shader = ExtResource("6_kvpfn")
+shader_parameter/scanline_intensity = 0.0
+shader_parameter/bloom_intensity = 0.1
+shader_parameter/color_tint = Vector3(0.6, 1, 0.6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0tnpc"]
+shader = ExtResource("6_kvpfn")
+shader_parameter/scanline_intensity = 0.0
+shader_parameter/bloom_intensity = 0.1
+shader_parameter/color_tint = Vector3(1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vtaks"]
+shader = ExtResource("9_0tnpc")
+shader_parameter/sigma = 2.00000009174012
+
+[node name="Game" type="Control" unique_id=920617049]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+theme = ExtResource("1_p57ef")
+script = ExtResource("2_kvpfn")
+
+[node name="StateMachine" type="Node" parent="." unique_id=634947232]
+script = ExtResource("3_dinhu")
+
+[node name="Sandbox" type="Node" parent="StateMachine" unique_id=1759249744]
+script = ExtResource("4_trtic")
+
+[node name="Running" type="Node" parent="StateMachine" unique_id=1165626258]
+script = ExtResource("5_ir15t")
+
+[node name="Quit" type="Node" parent="StateMachine" unique_id=1497579051]
+script = ExtResource("6_ca42v")
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=1895876891]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=317155184]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Terminal" type="HBoxContainer" parent="MarginContainer" unique_id=603523109]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EditorContainer" type="MarginContainer" parent="MarginContainer/Terminal" unique_id=505407202]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Terminal/EditorContainer" unique_id=433178356]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xpa0m")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Terminal/EditorContainer/PanelContainer" unique_id=607220528]
+layout_mode = 2
+
+[node name="CodeEdit" type="CodeEdit" parent="MarginContainer/Terminal/EditorContainer/PanelContainer/VBoxContainer" unique_id=1150054515]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+emoji_menu_enabled = false
+middle_mouse_paste_enabled = false
+empty_selection_clipboard_enabled = false
+virtual_keyboard_enabled = false
+virtual_keyboard_show_on_focus = false
+caret_blink = true
+caret_multiple = false
+syntax_highlighter = SubResource("SyntaxHighlighter_vtaks")
+line_length_guidelines = Array[int]([40])
+gutters_draw_executing_lines = true
+gutters_draw_line_numbers = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Terminal/EditorContainer/PanelContainer/VBoxContainer" unique_id=1849360405]
+layout_mode = 2
+
+[node name="CompileButton" type="Button" parent="MarginContainer/Terminal/EditorContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=556275447]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Compile"
+
+[node name="RunButton" type="Button" parent="MarginContainer/Terminal/EditorContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=639102149]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Run"
+
+[node name="DebugButton" type="Button" parent="MarginContainer/Terminal/EditorContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1010235782]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Debug"
+
+[node name="StepButton" type="Button" parent="MarginContainer/Terminal/EditorContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1983142065]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "Step"
+
+[node name="StopButton" type="Button" parent="MarginContainer/Terminal/EditorContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=688449871]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "Stop"
+
+[node name="ResetButton" type="Button" parent="MarginContainer/Terminal/EditorContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1344085853]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "Reset
+"
+
+[node name="SpeedOptionButton" type="OptionButton" parent="MarginContainer/Terminal/EditorContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1807353177]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 1
+item_count = 6
+popup/item_0/text = "0.5x"
+popup/item_0/id = 0
+popup/item_1/text = "1x"
+popup/item_1/id = 1
+popup/item_2/text = "2x"
+popup/item_2/id = 2
+popup/item_3/text = "10x"
+popup/item_3/id = 3
+popup/item_4/text = "100x"
+popup/item_4/id = 4
+popup/item_5/text = "Unlimited"
+popup/item_5/id = 5
+
+[node name="RunLabel" type="Label" parent="MarginContainer/Terminal/EditorContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1135715699]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RunLabel"
+theme_override_colors/font_color = Color(0.30692267, 0.3069227, 0.3069227, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mm888")
+text = "⬤"
+
+[node name="OutputDebugContainer" type="MarginContainer" parent="MarginContainer/Terminal" unique_id=1028403008]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Terminal/OutputDebugContainer" unique_id=172350331]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ConsoleMemoryTabContainer" type="TabContainer" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer" unique_id=1619577303]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/side_margin = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5kt5r")
+theme_override_styles/tabbar_background = SubResource("StyleBoxFlat_3umq0")
+current_tab = 0
+tab_0/title = "Console"
+tab_1/title = "Disassembly"
+tab_2/title = "Memory"
+
+[node name="ConsoleRichTextLabel" type="RichTextLabel" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/ConsoleMemoryTabContainer" unique_id=1358484115]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"ConsoleRichTextLabel"
+bbcode_enabled = true
+scroll_following = true
+autowrap_mode = 1
+shortcut_keys_enabled = false
+script = ExtResource("2_gee14")
+metadata/_tab_index = 0
+metadata/_tab_name = "Console"
+
+[node name="DisasmVBoxContainer" type="VBoxContainer" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/ConsoleMemoryTabContainer" unique_id=1962322825]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = "Disassembly"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/ConsoleMemoryTabContainer/DisasmVBoxContainer" unique_id=145442927]
+layout_mode = 2
+theme_override_constants/margin_top = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/ConsoleMemoryTabContainer/DisasmVBoxContainer/MarginContainer" unique_id=288378122]
+layout_mode = 2
+
+[node name="StartAddressLabel" type="Label" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/ConsoleMemoryTabContainer/DisasmVBoxContainer/MarginContainer/HBoxContainer" unique_id=1547375208]
+layout_mode = 2
+text = "Start:"
+
+[node name="StartDisasmAddressLineEdit" type="LineEdit" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/ConsoleMemoryTabContainer/DisasmVBoxContainer/MarginContainer/HBoxContainer" unique_id=2040526349]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "0x1000"
+editable = false
+context_menu_enabled = false
+emoji_menu_enabled = false
+virtual_keyboard_enabled = false
+virtual_keyboard_show_on_focus = false
+
+[node name="FollowPCCheckBox" type="CheckBox" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/ConsoleMemoryTabContainer/DisasmVBoxContainer/MarginContainer/HBoxContainer" unique_id=1838543776]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Follow PC"
+
+[node name="SeparatorPanel" type="Panel" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/ConsoleMemoryTabContainer/DisasmVBoxContainer" unique_id=1222037741]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxLine_p57ef")
+
+[node name="DisasmRichTextLabel" type="RichTextLabel" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/ConsoleMemoryTabContainer/DisasmVBoxContainer" unique_id=1533700910]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+autowrap_mode = 0
+threaded = true
+
+[node name="MemoryRichTextLabel" type="RichTextLabel" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/ConsoleMemoryTabContainer" unique_id=1850359029]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "0x0000		01 02 03 04 05 06 07 08		........
+0x0008		01 02 03 04 05 06 07 08		........
+0x0010		01 02 03 04 05 06 07 08		........"
+autowrap_mode = 0
+threaded = true
+metadata/_tab_index = 2
+metadata/_tab_name = "Memory"
+
+[node name="DebugTabContainer" type="TabContainer" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer" unique_id=2073402733]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.6
+theme_override_constants/side_margin = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5kt5r")
+theme_override_styles/tabbar_background = SubResource("StyleBoxFlat_3umq0")
+current_tab = 0
+
+[node name="CPUStateRichTextLabel" type="RichTextLabel" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/DebugTabContainer" unique_id=520938696]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_styles/normal = SubResource("StyleBoxFlat_j1wyt")
+bbcode_enabled = true
+text = "PC		0x0000
+I		0x0000
+Flags	---
+[hr width=100% color=darkgray]
+R1		0x00			R5		0x00
+R2		0x00			R6		0x00
+R3		0x00			R7		0x00
+R4		0x00			R8		0x00
+"
+scroll_following = true
+autowrap_mode = 0
+shortcut_keys_enabled = false
+metadata/_tab_index = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer" unique_id=113094294]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0tnpc")
+
+[node name="ToolContainer" type="HFlowContainer" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/PanelContainer" unique_id=774553337]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DSKYButton" type="Button" parent="MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/PanelContainer/ToolContainer" unique_id=1393126056]
+unique_name_in_owner = true
+layout_mode = 2
+text = "DSKY"
+
+[node name="FileLoadSave" parent="MarginContainer" unique_id=941235687 instance=ExtResource("4_0tnpc")]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+z_as_relative = false
+layout_mode = 2
+
+[node name="MissionStatus" parent="MarginContainer" unique_id=28038350 instance=ExtResource("5_p57ef")]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+z_as_relative = false
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=1611085421]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = -25
+theme_override_constants/margin_right = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/MarginContainer" unique_id=2116508554]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/PanelContainer" unique_id=1057190048]
+layout_mode = 2
+
+[node name="MenuBar" type="MenuBar" parent="MarginContainer/MarginContainer/PanelContainer/HBoxContainer" unique_id=429708701]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_gee14")
+prefer_global_menu = false
+
+[node name="FilePopupMenu" type="PopupMenu" parent="MarginContainer/MarginContainer/PanelContainer/HBoxContainer/MenuBar" unique_id=1881156124]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "File"
+item_count = 4
+item_0/text = "New"
+item_0/id = 2
+item_1/id = 99
+item_1/separator = true
+item_2/text = "Load"
+item_2/id = 0
+item_3/text = "Save"
+item_3/id = 1
+
+[node name="OptionsPopupMenu" type="PopupMenu" parent="MarginContainer/MarginContainer/PanelContainer/HBoxContainer/MenuBar" unique_id=2061149660]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "Options"
+allow_search = false
+
+[node name="DisplayPopupMenu" type="PopupMenu" parent="MarginContainer/MarginContainer/PanelContainer/HBoxContainer/MenuBar/OptionsPopupMenu" unique_id=1402218738]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "Display"
+size = Vector2i(137, 104)
+allow_search = false
+item_count = 6
+item_0/text = "Color"
+item_0/checkable = 2
+item_0/checked = true
+item_0/id = 0
+item_1/text = "Amber"
+item_1/checkable = 2
+item_1/id = 1
+item_2/text = "Green"
+item_2/checkable = 2
+item_2/id = 2
+item_3/text = "Monochrome"
+item_3/checkable = 2
+item_3/id = 5
+item_4/id = 3
+item_4/separator = true
+item_5/text = "Fullscreen"
+item_5/checkable = 1
+item_5/id = 4
+
+[node name="SyntaxColoringPopupMenu" type="PopupMenu" parent="MarginContainer/MarginContainer/PanelContainer/HBoxContainer/MenuBar/OptionsPopupMenu" unique_id=1635999700]
+unique_name_in_owner = true
+title = "Syntax coloring"
+item_count = 3
+item_0/text = "Off"
+item_0/checkable = 2
+item_0/id = 0
+item_1/text = "Black & White"
+item_1/checkable = 2
+item_1/id = 1
+item_2/text = "Color"
+item_2/checkable = 2
+item_2/checked = true
+item_2/id = 2
+
+[node name="Control" type="Control" parent="MarginContainer/MarginContainer/PanelContainer/HBoxContainer" unique_id=1914171054]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HelpMenuButton" type="MenuButton" parent="MarginContainer/MarginContainer/PanelContainer/HBoxContainer" unique_id=2099464004]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_gee14")
+text = "Help"
+flat = false
+item_count = 4
+popup/item_0/text = "Mission"
+popup/item_0/id = 0
+popup/item_1/text = "Manual"
+popup/item_1/id = 3
+popup/item_2/id = 1
+popup/item_2/separator = true
+popup/item_3/text = "About"
+popup/item_3/id = 2
+
+[node name="MenubarBlocker" type="PanelContainer" parent="MarginContainer/MarginContainer/PanelContainer" unique_id=785968116]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="DSKY" parent="MarginContainer" unique_id=1686437904 instance=ExtResource("7_gee14")]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+z_as_relative = false
+layout_mode = 2
+
+[node name="AmberCRTShader" type="ColorRect" parent="." unique_id=1079112803]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_3umq0")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GreenCRTShader" type="ColorRect" parent="." unique_id=1874409591]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_5kt5r")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MonochromeCRTShader" type="ColorRect" parent="." unique_id=252230083]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_0tnpc")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BlurShader" type="ColorRect" parent="." unique_id=18361793]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_vtaks")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CPU" parent="." unique_id=1343615388 node_paths=PackedStringArray("code_editor", "console", "disassembler_viewer", "memory_viewer") instance=ExtResource("8_0tnpc")]
+code_editor = NodePath("../MarginContainer/Terminal/EditorContainer/PanelContainer/VBoxContainer/CodeEdit")
+console = NodePath("IOBus/Devices/Console")
+disassembler_viewer = NodePath("../MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/ConsoleMemoryTabContainer/DisasmVBoxContainer/DisasmRichTextLabel")
+memory_viewer = NodePath("../MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/ConsoleMemoryTabContainer/MemoryRichTextLabel")
+
+[node name="Console" parent="CPU/IOBus/Devices" parent_id_path=PackedInt32Array(1343615388, 1164517710) index="0" unique_id=1191360632 node_paths=PackedStringArray("console_label")]
+console_label = NodePath("../../../../MarginContainer/Terminal/OutputDebugContainer/VBoxContainer/ConsoleMemoryTabContainer/ConsoleRichTextLabel")
+
+[node name="Disassembler" parent="CPU" index="2" unique_id=810169852 node_paths=PackedStringArray("vmstate")]
+vmstate = NodePath("../VirtualMachine/State")
+
+[editable path="CPU"]

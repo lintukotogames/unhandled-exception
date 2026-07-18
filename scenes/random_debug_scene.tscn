@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cn43vhck6flbh"]
+
+[ext_resource type="Script" uid="uid://c78cgy68ix1du" path="res://scripts/random_debug_scene.gd" id="1_yh6pf"]
+
+[node name="RandomDebugScene" type="Node2D" unique_id=966103501]
+script = ExtResource("1_yh6pf")

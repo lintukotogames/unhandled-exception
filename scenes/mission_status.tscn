@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dceqfgsdm6ue3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dcf7e"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.066344514, 0.06634453, 0.06634448, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25711218, 0.2571123, 0.25711226, 1)
+expand_margin_left = 8.0
+expand_margin_top = 8.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_dcf7e"]
+color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+thickness = 2
+
+[node name="MissionStatus" type="MarginContainer" unique_id=1303131379]
+custom_minimum_size = Vector2(700, 450)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.5
+offset_top = -27.5
+offset_right = 49.5
+offset_bottom = 27.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=916412796]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_dcf7e")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=449858498]
+layout_mode = 2
+
+[node name="MissionMessage" type="RichTextLabel" parent="VBoxContainer" unique_id=1149673350]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+
+[node name="Panel" type="Panel" parent="VBoxContainer" unique_id=1590816637]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxLine_dcf7e")
+
+[node name="MissionAckButton" type="Button" parent="VBoxContainer" unique_id=1327276084]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continue"
